@@ -384,7 +384,6 @@ components:
           description: When this chunk was created (ISO 8601)
         message:
           type: object
-          description: "Assistant message content or tool calls delivered in this chunk."
           properties:
             role:
               type: string
@@ -408,6 +407,27 @@ components:
         done:
           type: boolean
           description: True for the final event in the stream
+        done_reason:
+          type: string
+          description: Reason the stream ended (e.g. "stop", "length")
+        total_duration:
+          type: integer
+          description: Time spent generating the response in nanoseconds
+        load_duration:
+          type: integer
+          description: Time spent loading the model in nanoseconds
+        prompt_eval_count:
+          type: integer
+          description: Number of input tokens in the prompt
+        prompt_eval_duration:
+          type: integer
+          description: Time spent evaluating uncached prompt tokens in nanoseconds
+        eval_count:
+          type: integer
+          description: Number of output tokens generated in the response
+        eval_duration:
+          type: integer
+          description: Time spent generating tokens in nanoseconds
     ThinkValue:
       description: Controls a model's thinking output. Use `/api/show` to discover the supported values and default for the selected model. `true` requests thinking, `false` requests no thinking output, and `null` uses the model default. String values are model-defined; supported names must match `/api/show` exactly. Numbers are not supported.
       oneOf:
@@ -1347,7 +1367,7 @@ paths:
   /api/generate:
     post:
       summary: Generate a response
-      description: "Generate a response for a prompt. Direct cloud requests require an Ollama bearer API key."
+      description: "Generate a response for a prompt."
       operationId: generate
       servers:
         - url: http://localhost:11434
@@ -1358,6 +1378,8 @@ paths:
         - {}
         - bearerAuth: []
       x-mint:
+        content: |
+          For direct cloud requests, send an Ollama bearer API key. The local server requires no API key.
         metadata:
           sidebarTitle: /api/generate
         href: /api/generate
@@ -1444,6 +1466,17 @@ paths:
               "model": "gemma4:31b",
               "keep_alive": 0
             }'
+        - lang: bash
+          label: "Cloud request"
+          source: |
+            curl https://ollama.com/api/generate \
+              -H "Authorization: Bearer $OLLAMA_API_KEY" \
+              -H 'Content-Type: application/json' \
+              -d '{
+              "model": "gemma4:31b",
+              "prompt": "Why is the sky blue?",
+              "stream": false
+            }'
       requestBody:
         required: true
         content:
@@ -1478,7 +1511,7 @@ paths:
   /api/chat:
     post:
       summary: Generate a chat message
-      description: "Generate the next assistant message in a conversation. Direct cloud requests require an Ollama bearer API key."
+      description: "Generate the next assistant message in a conversation."
       operationId: chat
       servers:
         - url: http://localhost:11434
@@ -1489,6 +1522,8 @@ paths:
         - {}
         - bearerAuth: []
       x-mint:
+        content: |
+          For direct cloud requests, send an Ollama bearer API key. The local server requires no API key.
         metadata:
           sidebarTitle: /api/chat
         href: /api/chat
@@ -1612,6 +1647,22 @@ paths:
                   ]
                 }
               ]
+            }'
+        - lang: bash
+          label: "Cloud request"
+          source: |
+            curl https://ollama.com/api/chat \
+              -H "Authorization: Bearer $OLLAMA_API_KEY" \
+              -H 'Content-Type: application/json' \
+              -d '{
+              "model": "gemma4:31b",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Why is the sky blue?"
+                }
+              ],
+              "stream": false
             }'
       requestBody:
         required: true
@@ -1942,12 +1993,13 @@ paths:
   /api/create:
     post:
       summary: Create a model
-      description: |
-        Create a model from an existing model or uploaded files. After streaming starts, failures arrive as an NDJSON line with an error field.
-
-        See the [Errors guide](/api/errors) for other HTTP statuses.
+      description: "Create a model from an existing model or uploaded files."
       operationId: create
       x-mint:
+        content: |
+          After streaming starts, failures arrive as an NDJSON line with an `error` field.
+
+          See the [Errors guide](/api/errors) for other HTTP statuses.
         metadata:
           sidebarTitle: /api/create
         href: /api/create
@@ -2108,12 +2160,13 @@ paths:
   /api/pull:
     post:
       summary: Pull a model
-      description: |
-        Download a model to the local server. After streaming starts, failures arrive as an NDJSON line with an error field.
-
-        See the [Errors guide](/api/errors) for other HTTP statuses.
+      description: "Download a model to the local server."
       operationId: pull
       x-mint:
+        content: |
+          After streaming starts, failures arrive as an NDJSON line with an `error` field.
+
+          See the [Errors guide](/api/errors) for other HTTP statuses.
         metadata:
           sidebarTitle: /api/pull
         href: /api/pull
@@ -2164,12 +2217,13 @@ paths:
   /api/push:
     post:
       summary: Push a model
-      description: |
-        Upload a local model to a registry. After streaming starts, failures arrive as an NDJSON line with an error field.
-
-        See the [Errors guide](/api/errors) for other HTTP statuses.
+      description: "Upload a local model to a registry."
       operationId: push
       x-mint:
+        content: |
+          After streaming starts, failures arrive as an NDJSON line with an `error` field.
+
+          See the [Errors guide](/api/errors) for other HTTP statuses.
         metadata:
           sidebarTitle: /api/push
         href: /api/push
@@ -2220,12 +2274,11 @@ paths:
   /api/delete:
     delete:
       summary: Delete a model
-      description: |
-        Delete a model from the local server.
-
-        See the [Errors guide](/api/errors) for other HTTP statuses.
+      description: "Delete a model from the local server."
       operationId: delete
       x-mint:
+        content: |
+          See the [Errors guide](/api/errors) for other HTTP statuses.
         metadata:
           sidebarTitle: /api/delete
         href: /api/delete
