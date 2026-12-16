@@ -1420,7 +1420,7 @@ paths:
         href: /api/systemone
         metadata:
           title: System One
-          sidebarTitle: /v1/systemone
+          sidebarTitle: System One
         content: |
           - Returns one JSON response; streaming, video, tools, and generation controls are not supported.
           - Local requests' text and schema, excluding images, must fit within 64 KiB, and the whole request within 32 MiB, including base64 and JSON. The complete input must fit the loaded context window. Nimble and Tev also require two token positions for scoring. Input is never truncated.
@@ -1529,7 +1529,7 @@ paths:
       operationId: generate
       x-mint:
         metadata:
-          sidebarTitle: /api/generate
+          sidebarTitle: Generate a response
         href: /api/generate
       x-codeSamples:
         - lang: bash
@@ -1652,7 +1652,7 @@ paths:
       operationId: chat
       x-mint:
         metadata:
-          sidebarTitle: /api/chat
+          sidebarTitle: Chat with a model
         href: /api/chat
       x-codeSamples:
         - lang: bash
@@ -1812,7 +1812,7 @@ paths:
       operationId: embed
       x-mint:
         metadata:
-          sidebarTitle: /api/embed
+          sidebarTitle: Generate embeddings
         href: /api/embed
       x-codeSamples:
         - lang: bash
@@ -1889,7 +1889,7 @@ paths:
       operationId: list
       x-mint:
         metadata:
-          sidebarTitle: /api/tags
+          sidebarTitle: List models
         href: /api/tags
       x-codeSamples:
         - lang: bash
@@ -1924,7 +1924,7 @@ paths:
       operationId: ps
       x-mint:
         metadata:
-          sidebarTitle: /api/ps
+          sidebarTitle: List running models
         href: /api/ps
       x-codeSamples:
         - lang: bash
@@ -1961,7 +1961,7 @@ paths:
       operationId: show
       x-mint:
         metadata:
-          sidebarTitle: /api/show
+          sidebarTitle: Show model details
       x-codeSamples:
         - lang: bash
           label: Default
@@ -2089,7 +2089,7 @@ paths:
       operationId: create
       x-mint:
         metadata:
-          sidebarTitle: /api/create
+          sidebarTitle: Create a model
         href: /api/create
       x-codeSamples:
         - lang: bash
@@ -2203,7 +2203,7 @@ paths:
       operationId: copy
       x-mint:
         metadata:
-          sidebarTitle: /api/copy
+          sidebarTitle: Copy a model
         href: /api/copy
       x-codeSamples:
         - lang: bash
@@ -2249,7 +2249,7 @@ paths:
       operationId: pull
       x-mint:
         metadata:
-          sidebarTitle: /api/pull
+          sidebarTitle: Pull a model
         href: /api/pull
       x-codeSamples:
         - lang: bash
@@ -2293,7 +2293,7 @@ paths:
       operationId: push
       x-mint:
         metadata:
-          sidebarTitle: /api/push
+          sidebarTitle: Push a model
         href: /api/push
       x-codeSamples:
         - lang: bash
@@ -2337,7 +2337,7 @@ paths:
       operationId: delete
       x-mint:
         metadata:
-          sidebarTitle: /api/delete
+          sidebarTitle: Delete a model
         href: /api/delete
       x-codeSamples:
         - lang: bash
@@ -2364,7 +2364,7 @@ paths:
       operationId: version
       x-mint:
         metadata:
-          sidebarTitle: /api/version
+          sidebarTitle: Get server version
       x-codeSamples:
         - lang: bash
           label: Default
@@ -2391,7 +2391,7 @@ paths:
           See the [Errors guide](/api/errors) for other HTTP statuses.
         href: /api/audio-speech
         metadata:
-          sidebarTitle: /v1/audio/speech
+          sidebarTitle: Generate speech
       x-codeSamples:
         - lang: bash
           label: Save speech to a WAV file
@@ -2451,7 +2451,7 @@ paths:
           See the [Errors guide](/api/errors) for other HTTP statuses.
         href: /api/audio-transcriptions
         metadata:
-          sidebarTitle: /v1/audio/transcriptions
+          sidebarTitle: Transcribe audio
       x-codeSamples:
         - lang: bash
           label: Transcribe a WAV file
@@ -2490,7 +2490,7 @@ paths:
           See the [Errors guide](/api/errors) for other HTTP statuses.
         href: /api/audio-translations
         metadata:
-          sidebarTitle: /v1/audio/translations
+          sidebarTitle: Translate audio
       x-codeSamples:
         - lang: bash
           label: Translate a WAV file into Spanish
