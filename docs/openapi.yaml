@@ -1389,18 +1389,6 @@ components:
               type: api_error
               param: null
               code: null
-    OpenAIAudioUnexpectedError:
-      description: An Ollama error returned before the audio response starts.
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/OpenAIAudioErrorResponse"
-          example:
-            error:
-              message: server busy, please try again.  maximum pending requests exceeded
-              type: api_error
-              param: null
-              code: null
 paths:
   /v1/systemone:
     post:
@@ -2386,7 +2374,7 @@ paths:
       operationId: openaiCreateSpeech
       x-mint:
         content: |
-          The server streams audio as the model generates it. If generation fails after audio starts, the connection closes and the output may be incomplete.
+          The response streams binary audio. The curl example saves the default WAV response to `speech.wav`. If generation fails after audio starts, the connection closes and the output may be incomplete.
 
           See the [Errors guide](/api/errors) for other HTTP statuses.
         href: /api/audio-speech
@@ -2413,14 +2401,8 @@ paths:
         "200":
           description: Streamed 16-bit mono audio at 24 kHz. WAV is the default and its header indicates an unknown length. PCM returns raw little-endian samples.
           content:
-            audio/wav:
-              schema:
-                type: string
-                format: binary
-            audio/pcm:
-              schema:
-                type: string
-                format: binary
+            audio/wav: {}
+            audio/pcm: {}
         "400":
           description: Invalid request or a model without the required audio capability.
           content:
@@ -2435,8 +2417,6 @@ paths:
                   code: null
         "404":
           $ref: "#/components/responses/OpenAIAudioModelNotFound"
-        default:
-          $ref: "#/components/responses/OpenAIAudioUnexpectedError"
   /v1/audio/transcriptions:
     post:
       summary: Transcribe audio
@@ -2474,8 +2454,6 @@ paths:
           $ref: "#/components/responses/OpenAIAudioModelNotFound"
         "413":
           $ref: "#/components/responses/OpenAIAudioUploadTooLarge"
-        default:
-          $ref: "#/components/responses/OpenAIAudioUnexpectedError"
   /v1/audio/translations:
     post:
       summary: Translate audio
@@ -2514,8 +2492,6 @@ paths:
           $ref: "#/components/responses/OpenAIAudioModelNotFound"
         "413":
           $ref: "#/components/responses/OpenAIAudioUploadTooLarge"
-        default:
-          $ref: "#/components/responses/OpenAIAudioUnexpectedError"
   /api/usage:
     get:
       summary: Cloud usage
